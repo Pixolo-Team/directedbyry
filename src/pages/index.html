@@ -47,8 +47,7 @@
 
     html {
       scroll-behavior: smooth;
-      overflow-x: clip;
-      scroll-padding-top: 300px
+      overflow-x: clip
     }
 
     body {
@@ -2367,8 +2366,16 @@
     }
 
     .proof>.stopm {
-      top: -28px;
-      scroll-margin-top: 40px
+      top: -24px
+    }
+
+    .proof>.stopm::after {
+      content: attr(data-label) !important;
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+      z-index: 20 !important;
+      bottom: calc(100% + 12px) !important
     }
 
     .board>.stopm.l {
@@ -2746,9 +2753,11 @@
 
     /* proof panel */
     .proof {
+      position: relative;
       margin: 40px 24px 0;
       border-radius: 44px;
-      padding: 110px 48px 100px
+      padding: 100px 48px 100px;
+      overflow: visible
     }
 
     /* end */
