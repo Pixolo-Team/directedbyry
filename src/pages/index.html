@@ -730,6 +730,11 @@
       color: #fff
     }
 
+    .c5 {
+      background: var(--pink);
+      color: #fff
+    }
+
     .c4 .k {
       color: var(--yel)
     }
@@ -4192,6 +4197,142 @@
       }
     }
 
+    /* maps: header row + passport card side by side with map */
+    .mhead {
+      position: relative;
+      margin-bottom: 36px
+    }
+
+    .mhead .mtx {
+      padding-left: 0
+    }
+
+    .mhead .stopm {
+      top: -6px;
+      right: 0;
+      left: auto
+    }
+
+    @media(min-width:901px) {
+      .mp {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: stretch
+      }
+    }
+
+    .passport {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--cream);
+      border: 4px solid var(--navy);
+      border-radius: 32px;
+      box-shadow: 8px 10px 0 var(--navy);
+      padding: 26px 34px 34px
+    }
+
+    .passport::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(27, 43, 75, .16)
+    }
+
+    .pttl {
+      font: 700 13px 'DM Sans';
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #8b8468
+    }
+
+    .pttl.t2 {
+      text-align: right
+    }
+
+    .maps .passport .legend {
+      grid-column: 1 / -1;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 28px 12px !important;
+      margin-top: 26px !important;
+      align-items: center;
+      justify-items: center
+    }
+
+    .maps .passport .legend span.ps.rd {
+      width: 108px !important;
+      height: 108px !important;
+      padding: 10px !important
+    }
+
+    .maps .passport .legend span.ps.ov {
+      min-width: 126px !important;
+      height: 84px !important;
+      padding: 6px 12px !important
+    }
+
+    .maps .passport .legend span.ps.rc {
+      min-width: 116px !important;
+      padding: 7px 10px !important
+    }
+
+    .maps .passport .legend span.ps b {
+      font-size: 14px
+    }
+
+    .maps .passport .legend span.ps.rd b {
+      font-size: 13px;
+      max-width: 8ch
+    }
+
+    .maps .passport .legend span.ps em {
+      font-size: 7px
+    }
+
+    @media(max-width:900px) {
+      .mhead {
+        margin-bottom: 24px
+      }
+
+      .passport {
+        grid-template-columns: 1fr;
+        padding: 22px 18px 28px
+      }
+
+      .passport::before {
+        display: none
+      }
+
+      .pttl.t2 {
+        text-align: left;
+        margin-top: 6px
+      }
+
+      .maps .passport .legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px 10px !important
+      }
+
+      .maps .passport .legend span.ps.rd {
+        width: 96px !important;
+        height: 96px !important
+      }
+
+      .maps .passport .legend span.ps.ov {
+        min-width: 110px !important;
+        height: 76px !important
+      }
+
+      .maps .passport .legend span.ps.rc {
+        min-width: 100px !important
+      }
+    }
+
     /* v24 runway: no side clouds; faint top-view shadows */
     .rwstick {
       overflow: visible
@@ -5576,11 +5717,16 @@
       </div>
     </section>
     <section class="maps" id="maps">
-      <div class="cw mp"><i class="stopm l" data-label="Our routes" style="left:-30px;top:-34px"><b>7</b></i>
+      <div class="mhead">
         <div class="mtx">
           <p class="k">We travel to the story</p>
           <h2>Wherever it is, we’ll be there.</h2>
-          <p class="lead">Every route starts in Mumbai and goes where the story is.</p>
+        </div>
+        <i class="stopm r" data-label="Our routes"><b>7</b></i>
+      </div>
+      <div class="cw mp">
+        <div class="passport">
+          <span class="pttl">Visas &amp; Entries</span><span class="pttl t2">Endorsements</span>
           <div class="legend"><span class="ps rd b" style="--r:-8deg"><em>Rymark · arrived</em><b>Mumbai ·
                 home</b><i>✈</i></span><span class="ps ov r" style="--r:6deg"><em>Rymark ·
                 arrived</em><b>Nepal</b><i>✈</i></span><span class="ps rc p" style="--r:-4deg"><em>Rymark ·
